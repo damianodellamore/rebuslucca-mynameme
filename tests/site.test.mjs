@@ -5,9 +5,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../src/',import.meta.url));
 const readPage = name => fs.readFileSync(path.join(root, name), 'utf8');
-const pages = ['index.html', 'rebuslucca/index.html', 'privacy/index.html', 'assistenza/index.html', 'fonti/index.html', '404.html'];
+const pages = ['index.html', 'rebuslucca/index.html', 'rebusmilano/index.html', 'privacy/index.html', 'assistenza/index.html', 'fonti/index.html', '404.html'];
 
-test('the catalog links to the published Lucca app and introduces the upcoming Milano app', () => {
+test('the catalog links to both published apps and their product pages', () => {
  const home = readPage('index.html');
  const lucca = home.match(/<article[^>]+id="lancio"[^>]*>([\s\S]*?)<\/article>/)?.[1];
  const milano = home.match(/<article[^>]+id="rebusmilano"[^>]*>([\s\S]*?)<\/article>/)?.[1];
@@ -17,8 +17,14 @@ test('the catalog links to the published Lucca app and introduces the upcoming M
  assert.match(lucca, /href="https:\/\/apps\.apple\.com\/it\/app\/rebuslucca\/id6832028376"/);
  assert.match(lucca, /href="\/rebuslucca\/"/);
  assert.match(milano, /ReBusMilano/);
- assert.match(milano, /In arrivo/);
- assert.doesNotMatch(milano, /apps\.apple\.com/);
+ assert.match(milano, /Disponibile su App Store/);
+ assert.match(milano, /href="https:\/\/apps\.apple\.com\/it\/app\/rebusmilano\/id6838387335"/);
+ assert.match(milano, /href="\/rebusmilano\/"/);
+
+ const milanoPage = readPage('rebusmilano/index.html');
+ assert.match(milanoPage, /rel="canonical" href="https:\/\/mynameme\.com\/rebusmilano\/"/);
+ assert.match(milanoPage, /href="https:\/\/apps\.apple\.com\/it\/app\/rebusmilano\/id6838387335"/);
+ assert.match(readPage('sitemap.xml'), /<loc>https:\/\/mynameme\.com\/rebusmilano\/<\/loc>/);
 });
 for(const name of pages)test(name+': internal links, IDs, metadata, light and dark themes and footer',()=>{
  const html=readPage(name);

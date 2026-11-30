@@ -1,6 +1,6 @@
 # ReBus · mynameme.com
 
-Catalogo delle app ReBus per il trasporto locale. ReBusLucca 1.1 è disponibile su App Store e ReBusMilano è in arrivo. Il sito è statico e viene pubblicato con Netlify.
+Catalogo delle app ReBus per il trasporto locale. ReBusLucca e ReBusMilano sono disponibili su App Store. Il sito è statico e viene pubblicato con Netlify.
 
 ## Avvio locale
 
@@ -18,6 +18,7 @@ Apri `http://127.0.0.1:4173`. Dopo una modifica al sito, esegui di nuovo `npm ru
 
 - `src/index.html` contiene il catalogo delle città e lo stato di ogni app.
 - `src/rebuslucca/index.html` contiene la presentazione di ReBusLucca, le funzioni, le FAQ e il link App Store.
+- `src/rebusmilano/index.html` contiene la presentazione di ReBusMilano, la schermata dell’app, le FAQ e il link App Store.
 - `src/assistenza/index.html` contiene i contatti e le risposte ai problemi più comuni.
 - `src/privacy/index.html` contiene l’informativa per ReBusLucca e il sito.
 - `src/fonti/index.html` contiene attribuzioni, copertura e informazioni sui dati di ReBusLucca.
